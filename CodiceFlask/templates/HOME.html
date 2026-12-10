@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Studenti</title>
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+</head>
+<script type="text/javascript">
+function autoRefresh() {
+// true forces reload from server, bypassing cache
+location.reload(true);
+}
+// Call autoRefresh after 5000 milliseconds (5 seconds)
+setTimeout(autoRefresh, 5000);
+</script>
+
+<body class="w3-light-grey">
+
+<div class="w3-bar w3-blue">
+  <div class="w3-bar-item">Gestione presenze scolastiche</div>
+</div>
+
+<div class="w3-container w3-margin">
+  <h3>INFO1</h3>
+
+  <div class="w3-row-padding">
+    {% for s in studenti1 %}
+    <div class="w3-quarter w3-margin-bottom">
+      <div class="w3-card w3-white w3-round w3-padding">
+        <b>{{ s.cognome }} {{ s.nome }}</b><br>
+		<small>{{ s.gruppo }} </small><br>
+        <span class="w3-tag w3-green">Presente</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <h3>Aula A18</h3>
+
+  <div class="w3-row-padding">
+    {% for s in studentiA18 %}
+    <div class="w3-quarter w3-margin-bottom">
+      <div class="w3-card w3-white w3-round w3-padding">
+        <b>{{ s.cognome }} {{ s.nome }}</b><br>
+        <small>{{ s.gruppo }} </small><br>
+        <span class="w3-tag w3-green">Presente</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <h3>Aula A19</h3>
+
+  <div class="w3-row-padding">
+    {% for s in studentiA19 %}
+    <div class="w3-quarter w3-margin-bottom">
+      <div class="w3-card w3-white w3-round w3-padding">
+        <b>{{ s.cognome }} {{ s.nome }}</b><br>
+        <small>{{ s.gruppo }} </small><br>
+        <span class="w3-tag w3-green">Presente</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+
+</div>
+
+</body>
+</html>
